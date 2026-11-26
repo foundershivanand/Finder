@@ -1,5 +1,5 @@
 import { Layers } from "lucide-react";
-import { ALL_ECOSYSTEM_LINKS } from "@/lib/all-links-data";
+import { getExternalEcosystemLinks } from "@/lib/all-links-data";
 import { useAllLinksModal } from "@/lib/all-links-store";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ export function AllLinksButton({
   label?: string;
 }) {
   const { open } = useAllLinksModal();
-  const count = ALL_ECOSYSTEM_LINKS.length;
+  const count = getExternalEcosystemLinks().length;
 
   if (variant === "pill") {
     return (

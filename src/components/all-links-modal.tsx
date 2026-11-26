@@ -1,17 +1,20 @@
 import { useEffect } from "react";
 import {
   ArrowUpRight,
-  Bot,
   Boxes,
-  Cpu,
+  Brain,
+  Compass,
+  FileText,
   FolderKanban,
+  GraduationCap,
   Layers,
-  Smartphone,
+  Rocket,
   Sparkles,
   Swords,
+  Wrench,
   X,
 } from "lucide-react";
-import { ALL_ECOSYSTEM_LINKS, type EcosystemLinkItem } from "@/lib/all-links-data";
+import { getExternalEcosystemLinks, type EcosystemLinkItem } from "@/lib/all-links-data";
 import { useAllLinksModal } from "@/lib/all-links-store";
 import { Button } from "@/components/ui/button";
 
@@ -19,14 +22,20 @@ function renderLinkIcon(name: EcosystemLinkItem["iconName"]) {
   switch (name) {
     case "FolderKanban":
       return <FolderKanban className="size-5 text-emerald-400" />;
-    case "Bot":
-      return <Bot className="size-5 text-emerald-400" />;
-    case "Cpu":
-      return <Cpu className="size-5 text-emerald-400" />;
-    case "Smartphone":
-      return <Smartphone className="size-5 text-emerald-400" />;
     case "Boxes":
       return <Boxes className="size-5 text-emerald-400" />;
+    case "Rocket":
+      return <Rocket className="size-5 text-emerald-400" />;
+    case "Compass":
+      return <Compass className="size-5 text-emerald-400" />;
+    case "GraduationCap":
+      return <GraduationCap className="size-5 text-emerald-400" />;
+    case "FileText":
+      return <FileText className="size-5 text-emerald-400" />;
+    case "Brain":
+      return <Brain className="size-5 text-emerald-400" />;
+    case "Wrench":
+      return <Wrench className="size-5 text-emerald-400" />;
     case "Swords":
       return <Swords className="size-5 text-emerald-400" />;
     default:
@@ -36,6 +45,7 @@ function renderLinkIcon(name: EcosystemLinkItem["iconName"]) {
 
 export function AllLinksModal() {
   const { isOpen, close } = useAllLinksModal();
+  const externalLinks = getExternalEcosystemLinks();
 
   // Escape key listener & body scroll lock
   useEffect(() => {
@@ -84,7 +94,7 @@ export function AllLinksModal() {
                   All Ecosystem Links
                 </h2>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-                  {ALL_ECOSYSTEM_LINKS.length} Live Hubs
+                  {externalLinks.length} Live Hubs
                 </span>
               </div>
               <p className="text-xs text-zinc-400">
@@ -105,7 +115,7 @@ export function AllLinksModal() {
 
         {/* Links List */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2.5">
-          {ALL_ECOSYSTEM_LINKS.map((item) => (
+          {externalLinks.map((item) => (
             <a
               key={item.id}
               href={item.url}

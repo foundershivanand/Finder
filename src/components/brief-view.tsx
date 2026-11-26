@@ -251,13 +251,13 @@ export function PlanSections({ brief }: { brief: RiposteBrief }) {
               <Kicker>Product Factories & Pre-Built Modules</Kicker>
             </div>
             <h3 className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-foreground">
-              Accelerate with 6 Product Factories & Modules
+              Accelerate with 8 Companion Ecosystem Hubs & Modules
             </h3>
             <p className="mt-1 text-xs text-muted leading-relaxed">
-              Explore 196+ battle-tested modules across Product Hub, Bots Factory, AI Agent Factory, Mobile Factory, Web Code Library, and AI Mentor OS.
+              Explore 263+ battle-tested modules across Project Manage, Reusable Code Library, LaunchPilot, SkillForge, Content OS, Second Brain, Setup Factory, and AI Mentor OS.
             </p>
           </div>
-          <AllLinksButton label="All Links (6 Hubs)" />
+          <AllLinksButton label="All Links (8 Hubs)" />
         </div>
       </section>
 
